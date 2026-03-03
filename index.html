@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Recomece Cred Oficial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+margin:0;
+background:linear-gradient(135deg,#ffd400,#000);
+min-height:100vh;
+color:#fff
+}
+
+/* HEADER */
+header{
+padding:25px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:12px
+}
+.logo{
+padding:18px 32px;
+border-radius:24px;
+font-size:34px;
+font-weight:900;
+color:#ffea00;
+background:rgba(0,0,0,.45)
+}
+.prova-social{
+overflow:hidden;
+height:18px
+}
+.prova-social span{
+white-space:nowrap;
+font-size:13px;
+color:#ffd400;
+animation:marquee 14s linear infinite
+}
+@keyframes marquee{
+0%{transform:translateX(100%)}
+100%{transform:translateX(-100%)}
+}
+
+/* CONTEÚDO */
+.conteudo{
+display:flex;
+flex-direction:column;
+align-items:center;
+padding:20px;
+gap:30px
+}
+.box{
+background:#000;
+padding:35px;
+border-radius:24px;
+max-width:560px;
+width:100%;
+text-align:center;
+box-shadow:0 18px 45px rgba(0,0,0,.7)
+}
+.box h2{color:#ffd400;margin-bottom:8px}
+.box p{font-size:15px;opacity:.95}
+
+/* SELOS */
+.selos{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin-top:18px;
+font-size:12px;
+color:#ffd400
+}
+
+/* MODALIDADES */
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+margin-top:26px
+}
+.botao{
+background:#111;
+border-radius:18px;
+padding:18px 10px;
+cursor:pointer;
+font-weight:bold;
+color:#ffd400;
+box-shadow:0 8px 20px rgba(0,0,0,.6);
+transition:.2s
+}
+.botao:hover{background:#222}
+
+/* ETAPAS */
+.etapas{
+display:flex;
+justify-content:space-around;
+gap:15px;
+margin-top:25px;
+font-size:13px;
+color:#ffd400
+}
+
+/* BANCOS */
+.bancos{
+max-width:1100px;
+width:100%;
+background:rgba(0,0,0,.7);
+border-radius:22px;
+padding:12px 0;
+overflow:hidden
+}
+.bancos span{
+display:inline-block;
+white-space:nowrap;
+font-size:13px;
+color:#ffd400;
+padding-left:100%;
+animation:bancos 22s linear infinite
+}
+@keyframes bancos{
+0%{transform:translateX(0)}
+100%{transform:translateX(-100%)}
+}
+
+/* SEÇÕES */
+.secao{
+max-width:1100px;
+width:100%;
+background:rgba(0,0,0,.75);
+border-radius:24px;
+padding:35px;
+box-shadow:0 15px 40px rgba(0,0,0,.6)
+}
+.secao h3{
+color:#ffd400;
+text-align:center;
+margin-bottom:18px
+}
+.secao p{
+text-align:center;
+font-size:13px;
+line-height:1.7
+}
+
+/* DEPOIMENTOS */
+.depos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+margin-top:25px
+}
+.depo{
+background:#000;
+padding:20px;
+border-radius:18px;
+box-shadow:0 8px 25px rgba(0,0,0,.6);
+font-size:13px
+}
+.depo strong{
+display:block;
+color:#ffd400;
+margin-bottom:6px
+}
+
+/* BOTÕES FIXOS */
+.float-btn{
+position:fixed;
+right:20px;
+padding:16px 22px;
+border-radius:40px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 10px 25px rgba(0,0,0,.4);
+z-index:999;
+animation:pulse 2s infinite
+}
+.float-atendente{bottom:90px;background:#25D366;color:#000}
+@keyframes pulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.05)}
+100%{transform:scale(1)}
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+justify-content:center;
+align-items:center;
+z-index:9999
+}
+.modal-box{
+background:#000;
+padding:25px;
+border-radius:22px;
+max-width:420px;
+width:90%;
+position:relative
+}
+.modal-box h2{
+color:#ffd400;
+text-align:center;
+margin-bottom:15px
+}
+.modal-box input{
+width:100%;
+padding:13px;
+margin-bottom:10px;
+border-radius:25px;
+border:1px solid #ffd400;
+background:transparent;
+color:#fff
+}
+.modal-box small{
+display:block;
+text-align:center;
+font-size:11px;
+color:#ffd400;
+margin-bottom:10px
+}
+.modal-box button{
+width:100%;
+padding:15px;
+border-radius:30px;
+background:#25D366;
+border:none;
+font-weight:bold;
+cursor:pointer
+}
+.close{
+position:absolute;
+right:15px;
+top:10px;
+font-size:24px;
+cursor:pointer;
+color:#ffd400
+}
+
+/* PROVA AO VIVO */
+.toast{
+position:fixed;
+left:20px;
+bottom:30px;
+background:#000;
+color:#ffd400;
+padding:12px 18px;
+border-radius:18px;
+font-size:12px;
+box-shadow:0 8px 25px rgba(0,0,0,.6);
+display:none;
+z-index:9999
+}
+
+/* RODAPÉ */
+footer{
+background:#000;
+padding:28px;
+text-align:center;
+font-size:11px;
+line-height:1.7
+}
+footer a{
+color:#ffd400;
+font-weight:bold;
+text-decoration:none;
+margin:0 8px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">RECOMECE CRED OFICIAL</div>
+  <div class="prova-social">
+    <span id="contadorTexto">✨ Mais de 10.000 clientes atendidos em todo o Brasil</span>
+  </div>
+</header>
+
+<div class="conteudo">
+
+  <div class="box">
+    <h2>Crédito rápido • Atendimento imediato • 100% digital</h2>
+    <p>
+      Simule seu crédito agora mesmo com quem entende do assunto.<br>
+      <strong>Sem burocracia, sem enrolação e com liberação rápida.</strong>
+    </p>
+
+    <div class="selos">
+      🔒 Atendimento seguro • 📄 Empresa regularizada • 🇧🇷 Todo o Brasil • ⭐ Avaliação positiva • 🛡️ LGPD
+    </div>
+
+    <p style="color:#ffd400;font-size:13px;margin-top:10px">
+      👉 Escolha uma opção abaixo e faça sua simulação
+    </p>
+
+    <div class="grid">
+      <div class="botao" onclick="abrir('Veículo')">🚗 Veículo</div>
+      <div class="botao" onclick="abrir('Casa')">🏠 Casa</div>
+      <div class="botao" onclick="abrir('Placa Solar')">☀️ Placa Solar</div>
+      <div class="botao" onclick="abrir('FGTS')">📄 FGTS</div>
+      <div class="botao" onclick="abrir('Crédito CLT')">👷 Crédito CLT</div>
+      <div class="botao" onclick="abrir('Cartão de Crédito')">💳 Cartão de Crédito</div>
+      <div class="botao" onclick="abrir('Saque Cartão INSS')">💰 Saque Cartão INSS</div>
+      <div class="botao" onclick="abrir('INSS')">👴 INSS</div>
+      <div class="botao" onclick="abrir('Servidor')">🏛️ Servidor</div>
+    </div>
+
+    <div class="etapas">
+      <div>1️⃣ Simule</div>
+      <div>2️⃣ Análise rápida</div>
+      <div>3️⃣ Crédito liberado</div>
+    </div>
+  </div>
+
+  <div class="bancos">
+    <span>
+      ICRED • Banco Bradesco • FACTA • BMS • QI Sociedade de Crédito • Daycoval •
+      Banrisul • BMG • Banco Master • Itaú Unibanco • C6 Bank • Banco PAN •
+      Banco BRB • Banco Safra • Mercantil
+    </span>
+  </div>
+
+  <div class="secao">
+    <h3>O que nossos clientes dizem</h3>
+    <div class="depos">
+      <div class="depo"><strong>⭐⭐⭐⭐⭐ Maria S. – SP</strong> Atendimento rápido e confiável.</div>
+      <div class="depo"><strong>⭐⭐⭐⭐⭐ José A. – PR</strong> Crédito aprovado em minutos.</div>
+      <div class="depo"><strong>⭐⭐⭐⭐⭐ Ana P. – MG</strong> Atendimento humano e transparente.</div>
+      <div class="depo"><strong>⭐⭐⭐⭐⭐ Carlos R. – SP</strong> Empresa séria, recomendo.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="float-btn float-atendente" onclick="abrir('Atendimento Virtual')">💬 Fale conosco agora</div>
+
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <span class="close" onclick="fechar()">×</span>
+    <h2 id="titulo"></h2>
+    <input id="nome" placeholder="Nome completo">
+    <input id="cpf" placeholder="CPF">
+    <input id="telefone" placeholder="Telefone / WhatsApp">
+    <input id="endereco" placeholder="Endereço completo">
+    <small>🔒 Seus dados estão protegidos e não são compartilhados.</small>
+    <button onclick="enviar()">Enviar atendimento</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <a href="https://www.instagram.com/recomececred.oficial/" target="_blank">Instagram</a> |
+  <a href="https://www.facebook.com/profile.php?id=61557827056381" target="_blank">Facebook</a>
+  <br><br>
+  Atendimento: Seg–Sex 07h às 19h • Sáb 08h às 15h <br>
+  Ourinhos – SP <br>
+  © Recomece Cred Oficial
+  <br>
+  <p>⚠️ Sujeito à análise de crédito. Não solicitamos pagamento antecipado.</p>
+</footer>
+
+<script>
+let total=10000;
+setInterval(()=>{
+  total+=Math.floor(Math.random()*2);
+  document.getElementById("contadorTexto").innerText=
+  `✨ Mais de ${total.toLocaleString("pt-BR")} clientes atendidos em todo o Brasil`;
+},150);
+
+let modalidade="";
+
+function abrir(m){
+  modalidade=m;
+  document.getElementById("titulo").innerText=m;
+  document.getElementById("modal").style.display="flex";
+}
+function fechar(){
+  document.getElementById("modal").style.display="none";
+}
+function enviar(){
+  const msg=encodeURIComponent(
+`Atendimento ${modalidade}
+Nome: ${nome.value}
+CPF: ${cpf.value}
+WhatsApp: ${telefone.value}
+Endereço: ${endereco.value}`
+  );
+
+  let numero = "5514996107544"; // padrão
+
+  if(modalidade === "FGTS" || modalidade === "Servidor"){
+    numero = "5514991846966";
+  }
+
+  window.open("https://wa.me/"+numero+"?text="+msg,"_blank");
+}
+
+/* PROVA SOCIAL AO VIVO */
+const pessoas=["Maria – SP","João – PR","Ana – MG","Carlos – SP","Fernanda – RJ"];
+setInterval(()=>{
+  const t=document.getElementById("toast");
+  t.innerText=`🔔 ${pessoas[Math.floor(Math.random()*pessoas.length)]} solicitou uma simulação agora`;
+  t.style.display="block";
+  setTimeout(()=>t.style.display="none",4000);
+},9000);
+</script>
+
+</body>
+</html>
